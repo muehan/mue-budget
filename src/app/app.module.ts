@@ -3,8 +3,6 @@ import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { ServiceWorkerModule } from '@angular/service-worker';
-import { environment } from '../environments/environment';
 import { SharedModule } from './+shared/shared.module';
 import { AuthModule } from './+auth/auth.module';
 import { AuthEffects } from './+auth/effects/auth.effects';
@@ -28,7 +26,6 @@ import { AppStore } from './store/app-store.service';
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
     SharedModule,
     AuthModule,
     BudgetModule,
