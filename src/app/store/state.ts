@@ -1,5 +1,5 @@
 import { AuthState, authReducer } from '../+auth/reducers/auth.reducer';
-import { ActionReducerMap, createFeatureSelector } from "@ngrx/store";
+import { createFeatureSelector } from './ngrx-mini';
 
 export interface AppState {
     auth: AuthState;
@@ -7,6 +7,6 @@ export interface AppState {
 
 export const getAuthState = createFeatureSelector<AuthState>('auth');
 
-export const APP_REDUCERS: ActionReducerMap<AppState> = {
+export const APP_REDUCERS = {
     auth: authReducer,
 };

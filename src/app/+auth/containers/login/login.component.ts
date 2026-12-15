@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../../store/state';
+import { AppStore } from '../../../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated, getLoginErrors } from '../../reducers';
 import { Observable } from 'rxjs';
 import { Login } from '../../actions/auth-actions';
@@ -20,7 +19,7 @@ export class LoginComponent implements OnInit {
   public loginFormGroup: UntypedFormGroup;
 
   constructor(
-    private store: Store<AppState>,
+    private store: AppStore,
     public router: Router,
   ) {
     let storedMail = localStorage.getItem('mail');

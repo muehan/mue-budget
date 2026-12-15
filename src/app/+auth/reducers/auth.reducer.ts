@@ -1,5 +1,5 @@
 import { AuthActions } from "../actions";
-import { Action, createReducer, createSelector, on } from "@ngrx/store";
+import { Action, createReducer, createSelector, on } from "../../store/ngrx-mini";
 
 export interface AuthState {
   user: any;
@@ -26,7 +26,7 @@ const reducer = createReducer(
     isLoggingIn: true,
     errors: undefined,
   })),
-  on(AuthActions.LoginSuccess, (state, action) => {
+  on(AuthActions.LoginSuccess, (state: any, action: any) => {
     return {
       ...state,
       errors: undefined,
@@ -34,7 +34,7 @@ const reducer = createReducer(
       user: action.user,
     };
   }),
-  on(AuthActions.LoginFailer, (state, action) => ({
+  on(AuthActions.LoginFailer, (state: any, action: any) => ({
     ...state,
     isLoggingIn: false,
     user: undefined,

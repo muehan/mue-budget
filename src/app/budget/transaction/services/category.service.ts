@@ -1,53 +1,32 @@
 import { Injectable } from "@angular/core";
 import { Category } from "../model/categroy";
 import { BehaviorSubject, Observable, of } from "rxjs";
-import { map } from "rxjs/operators";
-import { AngularFireList, AngularFireDatabase } from "@angular/fire/compat/database";
+import { FirebaseDbService } from "../../../core/firebase-db.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class CategoryService {
+  private categories$: BehaviorSubject<Category[]> = new BehaviorSubject<Category[]>([]);
 
-  private categories$: BehaviorSubject<Category[]> = new BehaviorSubject<
-    Category[]
-  >([]);
-
-  constructor(private firebase: AngularFireDatabase) {
-
-    this.firebase
-      .list<Category>("category")
-      .snapshotChanges()
-      .pipe(
-        map((transactions) =>
-          transactions.map((c) => {
-            return { $key: c.key, ...c.payload.val() };
-          })
-        )
-      )
-      .subscribe(this.categories$);
-
+  constructor(private db: FirebaseDbService) {
+    this.db.list$<Category>("category").subscribe((x) => this.categories$.next(x as Category[]));
   }
 
   public getAll(): Observable<Category[]> {
-    console.log("get all categories");
     return this.categories$.asObservable();
   }
 
   public add(newItem: Category): Observable<any> {
-    this.firebase.list("category").push(newItem);
-
+    this.db.push("category", newItem);
     return of();
   }
 
   public edit(item: Category): Promise<void> {
-    return this.firebase.list("category").update(item.$key, {
-      color: item.color,
-      name: item.name,
-    });
+    return this.db.update<Category>("category", item.$key, { color: item.color, name: item.name });
   }
 
   public remove(item: Category): Promise<void> {
-    return this.firebase.list("category").remove(item.$key);
+    return this.db.remove("category", item.$key);
   }
 }

@@ -17,15 +17,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MccColorPickerModule} from 'material-community-components/color-picker';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-// import { AngularFireModule } from '@angular/fire';
-// import { AngularFireDatabaseModule } from '@angular/fire/database';
-
-import { environment } from '../../environments/environment';
-
 import { RouterModule } from '@angular/router';
-import { AngularFireDatabaseModule } from '@angular/fire/compat/database';
-import { AngularFireModule } from '@angular/fire/compat';
-import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 
 @NgModule({
   declarations: [
@@ -51,10 +43,6 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
     FormsModule,
     MatCardModule,
     ReactiveFormsModule,
-    // provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),
-    AngularFireModule.initializeApp(environment.firebaseConfig),
-    AngularFireAuthModule,
-    AngularFireDatabaseModule,
   ],
   exports: [
     CommonModule,
@@ -76,8 +64,6 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
     MccColorPickerModule,
     FormsModule,
     ReactiveFormsModule,
-    // AngularFireModule,
-    // AngularFireDatabaseModule,
   ],
   providers: [
     MatDatepickerModule,

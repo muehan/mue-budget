@@ -1,6 +1,6 @@
 import { Component, OnInit } from "@angular/core";
-import { Store } from "@ngrx/store";
-import { AppState } from "./store/state";
+import { AppStore } from "./store/app-store.service";
+import { AuthEffects } from "./+auth/effects/auth.effects";
 import { getIsAuthenticated, getLoggingInProgress } from "./+auth/reducers";
 import { Observable } from "rxjs/internal/Observable";
 import { filter } from "rxjs/operators";
@@ -17,7 +17,7 @@ export class AppComponent implements OnInit {
   public isAuthenticated$: Observable<boolean> =
     this.store.select(getIsAuthenticated);
 
-  constructor(private store: Store<AppState>) {}
+  constructor(private store: AppStore, private authEffects: AuthEffects) {}
 
   ngOnInit(): void {
     this.isAuthenticated$.pipe(filter((x) => x === true)).subscribe((_) => {})

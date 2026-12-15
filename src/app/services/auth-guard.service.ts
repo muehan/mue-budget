@@ -4,8 +4,7 @@ import { filter } from 'rxjs/operators';
 import { switchMap } from 'rxjs/operators';
 import { tap } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { Store } from '@ngrx/store';
-import { AppState } from '../store/state';
+import { AppStore } from '../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated } from '../+auth/reducers';
 
 @Injectable({
@@ -14,7 +13,7 @@ import { getLoggingInProgress, getIsAuthenticated } from '../+auth/reducers';
 export class AuthGuardService implements CanActivate {
   
   constructor(
-    private store: Store<AppState>,
+    private store: AppStore,
     private router: Router,
   ) { }
 

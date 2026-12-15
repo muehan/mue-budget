@@ -1,19 +1,10 @@
 import { FireBaseLoginModel } from "../models/firebase.models";
-import firebase from 'firebase/compat/app';
-import { createAction, props } from "@ngrx/store";
+import { createAction, props } from "../../store/ngrx-mini";
 
-export const Login = createAction(
-  "[Auth] Login",
-  props<FireBaseLoginModel>());
+export const Login = createAction<FireBaseLoginModel>("[Auth] Login");
 
-export const LoginSuccess = createAction(
-  "[Auth] Login Success",
-  props<{ user: firebase.User }>()
-);
+export const LoginSuccess = createAction<{ user: any }>("[Auth] Login Success");
 
-export const LoginFailer = createAction(
-  "[Auth] Login failed",
-  props<{ error: any }>()
-);
+export const LoginFailer = createAction<{ error: any }>("[Auth] Login failed");
 
 export const Initialize = createAction("[Auth] Login Initialize");

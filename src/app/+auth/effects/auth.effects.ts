@@ -1,25 +1,20 @@
-import { Actions, createEffect, ofType } from "@ngrx/effects";
 import { Injectable } from "@angular/core";
 import { AuthService } from "../services/auth.service";
 import { AuthActions } from "../actions";
-import { switchMap } from "rxjs/operators";
 import { LoginFailer, LoginSuccess } from "../actions/auth-actions";
+import { AppStore } from "../../store/app-store.service";
 
 @Injectable()
 export class AuthEffects {
-  constructor(
-      private authService: AuthService,
-      private actions$: Actions) {}
+  constructor(private authService: AuthService, private store: AppStore) {
+    store.registerEffect(this);
+  }
 
-  login$ = createEffect(() => {
-    return this.actions$.pipe(
-      ofType(AuthActions.Login),
-      switchMap((data) =>
-        this.authService
-          .emailLogin(data.mail, data.password)
-          .then((response) => LoginSuccess({ user: response.user }))
-          .catch((error) => LoginFailer({ error: error }))
-      )
-    );
-  });
+  handle(action: any): void {
+    if (!action || action.type !== AuthActions.Login.type) return;
+    this.authService
+      .emailLogin(action.mail, action.password)
+      .then((response) => this.store.dispatch(LoginSuccess({ user: response.user })))
+      .catch((error) => this.store.dispatch(LoginFailer({ error: error })));
+  }
 }

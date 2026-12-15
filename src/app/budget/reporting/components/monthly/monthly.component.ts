@@ -9,12 +9,9 @@ import {
 import { switchMap, map, filter, distinctUntilChanged } from "rxjs/operators";
 import { Transaction } from "../../../transaction/model/transaction";
 import { Subcategory } from "../../../transaction/model/subcategory";
-import {
-  AngularFireAction,
-  AngularFireDatabase,
-} from "@angular/fire/compat/database";
+import { FirebaseDbService } from "src/app/core/firebase-db.service";
 import { BehaviorSubject, Subject, Subscription } from "rxjs";
-import firebase from "firebase/compat/app";
+
 import { CategoryService } from "src/app/budget/transaction/services/category.service";
 import { SubcategoryService } from "src/app/budget/transaction/services/subcategory.service";
 
@@ -39,13 +36,8 @@ export class MonthlyComponent implements OnInit, OnDestroy {
   public categories$ = this.categoryService.getAll();
   public subCategories = this.subcategoryService.getAll();
 
-  public itemsMonth$: Observable<
-    AngularFireAction<firebase.database.DataSnapshot>[]
-  >;
-
-  public itemsYear$: Observable<
-    AngularFireAction<firebase.database.DataSnapshot>[]
-  >;
+  public itemsMonth$: Observable<Transaction[]>;
+  public itemsYear$: Observable<Transaction[]>;
 
   public dateFilter$: BehaviorSubject<{ from: number; to: number } | null> =
     new BehaviorSubject({
@@ -69,29 +61,23 @@ export class MonthlyComponent implements OnInit, OnDestroy {
   }
 
   constructor(
-    public db: AngularFireDatabase,
+    public db: FirebaseDbService,
     public categoryService: CategoryService,
     public subcategoryService: SubcategoryService,
     public changeDetectorRef: ChangeDetectorRef
   ) {
     this.itemsMonth$ = this.dateFilter$.pipe(
-      switchMap((filter) => {
-        return this.db
-          .list<Transaction>("transactions", (ref) =>
-            ref.orderByChild("date").startAt(filter.from).endAt(filter.to)
-          )
-          .snapshotChanges();
-      })
+      switchMap((filter) => this.db.list$<Transaction>("transactions", { orderByChild: "date", startAt: filter!.from, endAt: filter!.to }) as Observable<Transaction[]>)
     );
 
     this.itemsYear$ = this.dateFilter$.pipe(
       distinctUntilChanged(
         (prev, curr) =>
-          new Date(prev.from).getFullYear() ===
-          new Date(curr.from).getFullYear()
+          new Date(prev!.from).getFullYear() ===
+          new Date(curr!.from).getFullYear()
       ),
       switchMap((filter) => {
-        let fromDate = new Date(filter.from);
+        let fromDate = new Date(filter!.from);
 
         // 01.Jan of given Year
         let fromYear = new Date(fromDate.getFullYear(), 0, 1);
@@ -104,7 +90,7 @@ export class MonthlyComponent implements OnInit, OnDestroy {
         );
 
         // if current year is not the filtered year
-        if (new Date(filter.from).getFullYear() !== new Date().getFullYear()) {
+        if (new Date(filter!.from).getFullYear() !== new Date().getFullYear()) {
           toLastMonth = new Date(fromDate.getFullYear() + 1, 0, 1);
         }
 
@@ -113,34 +99,14 @@ export class MonthlyComponent implements OnInit, OnDestroy {
         console.log(fromYear);
         console.log(toLastMonth);
 
-        return this.db
-          .list<Transaction>("transactions", (ref) =>
-            ref
-              .orderByChild("date")
-              .startAt(+fromYear)
-              .endAt(+toLastMonth)
-          )
-          .snapshotChanges();
+        return this.db.list$<Transaction>("transactions", { orderByChild: "date", startAt: +fromYear, endAt: +toLastMonth }) as Observable<Transaction[]>;
       })
     );
   }
 
   ngOnInit() {
-    this.transactionFromSelectedMonth$ = this.itemsMonth$.pipe(
-      map((transactions) =>
-        transactions.map((c) => {
-          return { $key: c.key, ...c.payload.val() };
-        })
-      )
-    );
-
-    this.transactionFromSelectedYearWithoutCurrentMonth$ = this.itemsYear$.pipe(
-      map((transactions) =>
-        transactions.map((c) => {
-          return { $key: c.key, ...c.payload.val() };
-        })
-      )
-    );
+    this.transactionFromSelectedMonth$ = this.itemsMonth$;
+    this.transactionFromSelectedYearWithoutCurrentMonth$ = this.itemsYear$;
 
     this.totalExpenses$ = this.transactionFromSelectedMonth$.pipe(
       map((x) => {
