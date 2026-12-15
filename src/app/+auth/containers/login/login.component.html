@@ -1,10 +1,10 @@
 <div class="container">
-    <form class="login-container" [formGroup]="loginFormGroup">
+    <form class="login-container">
         <div class="ui-form-field input-form">
-            <input class="ui-input" type="text" placeholder="email" formControlName="mail">
+            <input class="ui-input" type="text" placeholder="email" [appFormControl]="loginFormGroup.get('mail')">
         </div>
         <div class="ui-form-field input-form">
-            <input class="ui-input" type="password" placeholder="password" formControlName="password">
+            <input class="ui-input" type="password" placeholder="password" [appFormControl]="loginFormGroup.get('password')">
         </div>
         <button type="button" (click)="login()" [disabled]="isLogIn$ | async" class="ui-button ui-primary btn-login">Login</button>
     </form>

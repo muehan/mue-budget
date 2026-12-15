@@ -1,6 +1,6 @@
 <form class="category-form">
     <div class="ui-form-field full-width">
-        <input class="ui-input" placeholder="Category" [formControl]="category">
+        <input class="ui-input" placeholder="Category" [appFormControl]="category">
     </div>
     <div class="ui-form-field full-width">
         <input class="ui-input" type="color" placeholder="Color" (input)="colorSelected($any($event.target).value)">

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '../../../core/forms';
 import { Router } from '@angular/router';
 import { AppStore } from '../../../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated, getLoginErrors } from '../../reducers';

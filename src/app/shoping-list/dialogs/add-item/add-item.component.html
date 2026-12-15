@@ -1,6 +1,6 @@
-<form>
+<form (submit)="$event.preventDefault(); close()">
     <div class="ui-form-field input-width">
-        <input class="ui-input" placeholder="denk dra was de andre wot!" [(ngModel)]="newItem" name="newitem">
+        <input class="ui-input" placeholder="denk dra was de andre wot!" [value]="newItem" (input)="newItem = $any($event.target).value">
     </div>
-    <button type="submit" class="ui-button fab add-button" (click)="close()">+</button>
+    <button type="submit" class="ui-button fab add-button">+</button>
 </form>

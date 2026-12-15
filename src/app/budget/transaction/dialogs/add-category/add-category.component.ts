@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UntypedFormControl } from '@angular/forms';
+import { UntypedFormControl } from '../../../../core/forms';
 import { UiDialogRef } from '../../../../core/ui-dialog.service';
 
 @Component({

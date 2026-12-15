@@ -1,25 +1,25 @@
-<form class="example-form" [formGroup]="transactionFormGroup" (ngSubmit)="create()">
+<form class="example-form" (submit)="$event.preventDefault(); create()">
 
     <div class="ui-form-field full-width">
-        <input class="ui-input" placeholder="Wert" type="number" formControlName="valueForm">
+        <input class="ui-input" placeholder="Wert" type="number" [appFormControl]="transactionFormGroup.get('valueForm')">
     </div>
 
     <div class="ui-form-field full-width">
-        <select class="ui-input" formControlName="categoryNameForm" required (change)="categoryChanged($any($event.target).value)">
+        <select class="ui-input" [appFormControl]="transactionFormGroup.get('categoryNameForm')" required (change)="categoryChanged($any($event.target).value)">
             <option value="" disabled>Category</option>
             <option *ngFor="let category of data.categories$ | async" [value]="category.name">{{ category.name }}</option>
         </select>
     </div>
 
     <div class="ui-form-field full-width">
-        <select class="ui-input" formControlName="subcategoryName" required>
+        <select class="ui-input" [appFormControl]="transactionFormGroup.get('subcategoryName')" required>
             <option value="" disabled>Subcategory</option>
             <option *ngFor="let subcategory of (subcategeoriesFilterd$ | async)" [value]="subcategory.name">{{ subcategory.name }}</option>
         </select>
     </div>
 
     <div class="ui-form-field full-width">
-        <input class="ui-input" type="date" formControlName="dateForm" />
+        <input class="ui-input" type="date" [appFormControl]="transactionFormGroup.get('dateForm')" />
     </div>
 </form>
 

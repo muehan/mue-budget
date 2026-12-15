@@ -1,5 +1,5 @@
 import { Component, OnInit, Inject } from '@angular/core';
-import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
+import { UntypedFormControl, UntypedFormGroup, Validators } from '../../../../core/forms';
 import { UiDialogRef, UI_DIALOG_DATA } from '../../../../core/ui-dialog.service';
 import { Category } from '../../model/categroy';
 import { Subcategory } from '../../model/subcategory';
