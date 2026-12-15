@@ -1,5 +1,5 @@
-import { BehaviorSubject, Observable, Subject } from 'rxjs';
-import { distinctUntilChanged, filter, map } from 'rxjs/operators';
+import { BehaviorSubject, Observable, Subject } from '../core/rx';
+import { distinctUntilChanged, filter, map } from '../core/rx';
 
 export interface Action { type: string; [key: string]: any; }
 

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, Subscription } from '../../core/rx';
 import { ShoppingItem } from '../models/shopping-item';
-import { map } from 'rxjs/operators';
+import { map } from '../../core/rx';
 import { FirebaseDbService } from '../../core/firebase-db.service';
 
 @Injectable({

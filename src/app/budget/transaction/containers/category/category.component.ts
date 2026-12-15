@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { Observable } from "rxjs";
+import { Observable } from '../../../../core/rx';
 import { Category } from "../../model/categroy";
 import { MatDialog } from "@angular/material/dialog";
 import { AddCategoryComponent } from "../../dialogs/add-category/add-category.component";

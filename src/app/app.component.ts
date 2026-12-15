@@ -2,8 +2,8 @@ import { Component, OnInit } from "@angular/core";
 import { AppStore } from "./store/app-store.service";
 import { AuthEffects } from "./+auth/effects/auth.effects";
 import { getIsAuthenticated, getLoggingInProgress } from "./+auth/reducers";
-import { Observable } from "rxjs/internal/Observable";
-import { filter } from "rxjs/operators";
+import { Observable } from './core/rx';
+import { filter } from './core/rx';
 
 @Component({
   selector: "app-root",

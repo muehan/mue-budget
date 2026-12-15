@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, Validators, UntypedFormGroup } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Observable } from 'rxjs';
+import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { CategoryService } from '../../services/category.service';
 

@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { BehaviorSubject, Observable, Subscription } from "rxjs";
+import { BehaviorSubject, Observable, Subscription } from '../../../../core/rx';
 import { Transaction } from "../../model/transaction";
 import { MatDialog } from "@angular/material/dialog";
 import { AddTransactionComponent } from "../../dialogs/add-transaction/add-transaction.component";

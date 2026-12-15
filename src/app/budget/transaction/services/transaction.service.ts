@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
-import { BehaviorSubject, Observable, of } from "rxjs";
-import { map, switchMap } from "rxjs/operators";
+import { BehaviorSubject, Observable, of } from '../../../core/rx';
+import { map, switchMap } from '../../../core/rx';
 import { Transaction } from "../model/transaction";
 import { FirebaseDbService } from "../../../core/firebase-db.service";
 

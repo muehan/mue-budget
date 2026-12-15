@@ -1,11 +1,11 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { Observable } from 'rxjs';
+import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { Transaction } from '../../model/transaction';
 import { Subcategory } from '../../model/subcategory';
-import { map } from 'rxjs/operators';
+import { map } from '../../../../core/rx';
 
 export interface IEditTransactionData {
   transaction: Transaction;

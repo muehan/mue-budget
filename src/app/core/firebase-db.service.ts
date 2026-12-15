@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from './rx';
 import { environment } from '../../environments/environment';
 import { AuthSessionService } from './auth-session.service';
 

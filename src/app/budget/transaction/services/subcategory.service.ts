@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Observable, of } from "rxjs";
+import { Observable, of } from '../../../core/rx';
 import { Subcategory } from "../model/subcategory";
 import { FirebaseDbService } from "../../../core/firebase-db.service";
 

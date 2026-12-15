@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { Observable } from "rxjs/internal/Observable";
+import { Observable } from '../../../core/rx';
 import { ShoppingItem } from "../../models/shopping-item";
 import { MatDialog } from "@angular/material/dialog";
 import { ListService } from "../../services/list.service";

@@ -3,7 +3,7 @@ import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Category } from '../../model/categroy';
 import { Subcategory } from '../../model/subcategory';
-import { Observable } from 'rxjs';
+import { Observable } from '../../../../core/rx';
 import { CategoryService } from '../../services/category.service';
 
 export interface IEditSubcategoryData {

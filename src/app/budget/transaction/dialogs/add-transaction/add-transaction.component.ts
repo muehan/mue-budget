@@ -1,8 +1,8 @@
-import { map } from 'rxjs/operators';
+import { map } from '../../../../core/rx';
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
-import { Observable } from 'rxjs';
+import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { Subcategory } from '../../model/subcategory';
 import { CategoryService } from '../../services/category.service';

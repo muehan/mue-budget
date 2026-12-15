@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { Router, CanActivate } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import { switchMap } from 'rxjs/operators';
-import { tap } from 'rxjs/operators';
-import { Observable, of } from 'rxjs';
+import { filter } from '../core/rx';
+import { switchMap } from '../core/rx';
+import { tap } from '../core/rx';
+import { Observable, of } from '../core/rx';
 import { AppStore } from '../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated } from '../+auth/reducers';
 
@@ -17,7 +17,7 @@ export class AuthGuardService implements CanActivate {
     private router: Router,
   ) { }
 
-  canActivate(): Observable<boolean> {
+  canActivate(): any {
     console.log('authguard canActivate');
     return this.store.select(getLoggingInProgress).pipe(
       filter((status) => status === false),
