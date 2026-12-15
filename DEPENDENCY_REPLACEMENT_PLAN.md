@@ -50,14 +50,17 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [x] Implement Firebase REST client for Realtime DB (fetch + auth token, polling) matching current API.
 - [x] Implement auth (email/password) via Firebase Auth REST endpoints (no SDK).
 - [x] Replace AngularFire usage in 5 services + auth/monthly component with app-owned clients.
-- [ ] Move config out of SDK init; keep env config.
-- [ ] Remove AngularFire/Firebase SDK imports from `SharedModule` and drop `firebase`/`@angular/fire` deps.
-- [ ] Acceptance: login + CRUD + realtime updates work.
+- [x] Remove AngularFire/Firebase SDK imports from source and drop `firebase`/`@angular/fire` from `package.json` deps.
+- [x] Remove unused `firebase-tools` from `package.json`.
+- [ ] Move config out of SDK init; keep env config (still uses `environment.firebaseConfig`).
+- [ ] Acceptance: login + CRUD + realtime updates work (needs runtime smoke test).
 
-### Phase 5 - Replace Angular Material / UI components (TODO)
-- [ ] Build minimal design-system components/directives for used elements: button, icon, input/form-field, select, list, dialog, datepicker, card, toolbar/sidenav/menu, color picker.
+### Phase 5 - Replace Angular Material / UI components (IN PROGRESS)
+- [x] Replace MCC color picker with native `<input type="color">` in category dialogs; remove `MccColorPickerModule`.
+- [x] Remove `material-community-components` and `mat-color-picker` from `package.json` (code no longer uses them).
+- [ ] Build minimal design-system components/directives for used elements: button, icon, input/form-field, select, list, dialog, datepicker, card, toolbar/sidenav/menu.
 - [ ] Replace Material imports in `SharedModule` with own components; update templates.
-- [ ] Remove `@angular/material`, `@angular/cdk`, `material-community-components`, `mat-color-picker`.
+- [ ] Remove `@angular/material`, `@angular/cdk`.
 - [ ] Acceptance: UI renders and forms/dialogs function.
 
 ### Phase 6 - Replace Angular router/common/forms/platform (TODO, large)
@@ -84,9 +87,8 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 Start with **Phase 2 (replace NgRx)** because it is isolated (auth-only state, ~23 refs) and removes 3 packages with no UI rewrite.
 
 ## Status summary
-- DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired; test build passes)
-- IN PROGRESS: Phase 1 (app-owned seams)
-- DONE: Phase 2 (NgRx replaced), Phase 4 code migration (Firebase/AngularFire removed from source; build passes)
-- IN PROGRESS: Phase 1 remainder (RouterLike/StoreLike contracts not formalized)
-- TODO: Phase 3 (RxJS), Phase 5 (Material), Phase 6 (Angular runtime), Phase 7 (toolchain), Phase 8 (lockfile cleanup/audit)
+- DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire/NgRx removed from source).
+- IN PROGRESS: Phase 1 (seams exist but RouterLike/StoreLike contracts not formalized), Phase 5 (MCC color picker removed/replaced; Angular Material still in use).
+- TODO: Phase 3 (RxJS), Phase 6 (Angular runtime), Phase 7 (toolchain), Phase 8 (lockfile cleanup/audit).
+- Verification: `npm run build:dev` passes on current changes.
 - Blocker/risk: "replace all dependencies" includes Angular itself + build toolchain; this is a full framework rewrite. Needs incremental migration and clear parity tests.

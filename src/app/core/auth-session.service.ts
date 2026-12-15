@@ -11,7 +11,12 @@ export class AuthSessionService {
 
   getUser<T = any>(): T | null {
     const raw = localStorage.getItem(USER_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    try {
+      return JSON.parse(raw) as T;
+    } catch {
+      return null;
+    }
   }
 
   setSession(token: string, user: any): void {

@@ -3,8 +3,9 @@
         <input matInput placeholder="Category" [formControl]="categoryForm">
     </mat-form-field>
 
-    <mcc-color-picker colorPickerSelectorHeight="100" usedSizeColors="0" class="mcc-cp-small" [selectedColor]="data.category.color" (selected)="colorSelected($event)">
-    </mcc-color-picker>
+    <mat-form-field class="full-width">
+        <input matInput type="color" placeholder="Color" [value]="data.category.color" (input)="colorSelected($any($event.target).value)">
+    </mat-form-field>
 </form>
 <button type="button" mat-raised-button color="primary" (click)="save()">Save</button>
 <button type="button" mat-raised-button color="primary" style="float: right;" (click)="close()">Close</button>

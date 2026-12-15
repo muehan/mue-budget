@@ -27,10 +27,6 @@
     "@angular/platform-browser-dynamic": "^14.0.1",
     "@angular/router": "^14.0.1",
     "@angular/service-worker": "^14.0.1",
-    "core-js": "^3.6.2",
-    "firebase-tools": "^11.1.0",
-    "mat-color-picker": "^1.4.3",
-    "material-community-components": "~11.0.0",
     "rxjs": "^7.4.0",
     "tslib": "^2.0.0",
     "zone.js": "~0.11.4"

@@ -18,11 +18,13 @@ export class FirebaseDbService {
 
   list$<T>(path: string, query?: QueryOptions): Observable<Array<T & { $key: string }>> {
     const subject = new BehaviorSubject<Array<T & { $key: string }>>([]);
+    let timer: any = null;
+    let destroyed = false;
     const load = async () => {
       try {
         const url = this.buildUrl(path, query);
         const res = await fetch(url);
-        if (!res.ok) return;
+        if (!res.ok || destroyed) return;
         const data = await res.json();
         const arr: Array<T & { $key: string }> = [];
         if (data && typeof data === 'object') {
@@ -30,17 +32,22 @@ export class FirebaseDbService {
             arr.push({ $key: key, ...(data[key] as any) });
           }
         }
-        subject.next(arr);
+        if (!destroyed) subject.next(arr);
       } catch (e) {
         // keep last value
       }
     };
-    load();
-    const timer = setInterval(load, 3000);
-    // teardown when no subscribers? simple: return observable that clears on finalize
     return new Observable<Array<T & { $key: string }>>((sub) => {
       const s = subject.subscribe(sub);
-      return () => { s.unsubscribe(); if ((subject as any).observers?.length === 0) clearInterval(timer); };
+      if (!timer) {
+        load();
+        timer = setInterval(load, 3000);
+      }
+      return () => {
+        s.unsubscribe();
+        destroyed = true;
+        if (timer) { clearInterval(timer); timer = null; }
+      };
     });
   }
 

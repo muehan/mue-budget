@@ -15,7 +15,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { MccColorPickerModule} from 'material-community-components/color-picker';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
@@ -39,7 +38,6 @@ import { RouterModule } from '@angular/router';
     MatCheckboxModule,
     MatDialogModule,
     MatSidenavModule,
-    MccColorPickerModule,
     FormsModule,
     MatCardModule,
     ReactiveFormsModule,
@@ -61,7 +59,6 @@ import { RouterModule } from '@angular/router';
     MatCheckboxModule,
     MatDialogModule,
     MatSidenavModule,
-    MccColorPickerModule,
     FormsModule,
     ReactiveFormsModule,
   ],
