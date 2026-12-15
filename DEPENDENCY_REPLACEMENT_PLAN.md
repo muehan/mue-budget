@@ -3,11 +3,11 @@
 Goal: replace third-party runtime/build dependencies with in-repo code to eliminate external dependency vulnerabilities. This is effectively a staged rewrite; do it incrementally to keep the app working.
 
 ## Current dependency surface (audit)
-- Framework/runtime: `@angular/*` (core/common/router/forms/animations/platform-browser), `zone.js`, `rxjs`, `tslib`
-- State: `@ngrx/store`, `@ngrx/effects`, `@ngrx/store-devtools` (small usage: auth state/actions/reducer/selectors)
-- UI: `@angular/material` + CDK + `material-community-components`/`mat-color-picker` (used across dialogs/forms/lists/icons/menus/sidenav)
-- Backend SDK: `firebase`, `@angular/fire` compat (Auth + Realtime Database in 5 services + auth module/shared module)
-- Tooling/build/test: Angular CLI/build-angular, karma/jasmine/protractor/tslint/typescript, firebase-tools, etc.
+- Framework/runtime: `@angular/*` (core/common/router/forms/compiler/platform-browser), `zone.js`, `rxjs`, `tslib`
+- State: app-owned `src/app/store/ngrx-mini.ts` + `AppStoreService`; no `@ngrx/*`
+- UI: app-owned `ui-*` templates/styles + `UiDialogService`/`UiModule`; no Material/CDK/animations
+- Backend: Firebase Auth/Realtime Database REST clients in `src/app/core`; no Firebase SDK/AngularFire
+- Tooling/build: Angular CLI/build-angular, TypeScript, `@types/node`; karma/jasmine/protractor/tslint removed
 - App size: ~19 components, 7 services, 1 guard, 1 pipe, ~88 TS/HTML/SCSS files under `src/app`.
 
 ## Strategy (safe order)
@@ -74,9 +74,10 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 ### Phase 7 - Replace build/test toolchain (TODO, large)
 - [ ] Introduce custom build script (Node + esbuild/rollup replacement is itself a dep; truly dep-free means custom bundler/transpiler - high cost).
 - [ ] Replace `zone.js`, `tslib` helpers with inlined/runtime code as needed.
-- [ ] Replace karma/jasmine/protractor with minimal node test runner/assertions; or keep as dev-only (lower risk than runtime deps).
-- [ ] Update scripts in `package.json`; remove replaced packages.
-- [ ] Acceptance: `npm run build`/`start`/`test` use in-repo tooling.
+- [x] Remove unused karma/jasmine/protractor/tslint/e2e scaffolding and scripts.
+- [ ] Replace Angular CLI/build-angular with in-repo build/serve tooling.
+- [x] Add `npm run typecheck` as a lint-free TypeScript gate; `npm run build:dev` remains the Angular template/typecheck gate.
+- [ ] Acceptance: `npm run build`/`start` use in-repo tooling.
 
 ### Phase 8 - Final cleanup & security verification (TODO)
 - [ ] Remove unused packages/files, lockfile entries; regenerate lockfile.
@@ -85,11 +86,12 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [ ] Mark all steps DONE.
 
 ## Recommended next slice (smallest real progress)
-Start with **Phase 2 (replace NgRx)** because it is isolated (auth-only state, ~23 refs) and removes 3 packages with no UI rewrite.
+Replace **Angular forms** with in-repo directives/validators and `FormGroupLike`/`FormControlLike` facades, then remove `@angular/forms`; routing and bootstrap remain Angular until later slices.
 
 ## Status summary
 - DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire removed from source); Phase 5 (Angular Material/CDK/animations removed from source and deps); Phase 3 source migration (RxJS imports replaced by `src/app/core/rx.ts`).
 - IN PROGRESS: Phase 1 (seams exist but RouterLike/StoreLike contracts not formalized); Phase 3 package removal (rxjs remains as Angular framework peer).
-- TODO: Phase 6 (Angular runtime), Phase 7 (toolchain), Phase 8 (lockfile cleanup/audit/runtime smoke tests).
-- Verification: `npm run build:dev` passes after Material removal; bundle dropped from ~936 kB to ~367 kB initial.
+- DONE: Phase 7 test/lint scaffolding cleanup (karma/jasmine/protractor/tslint/e2e files, scripts, and dev deps removed; `typecheck` script added).
+- TODO: Phase 6 (Angular runtime), remaining Phase 7 (Angular CLI/build-angular), Phase 8 (lockfile cleanup/audit/runtime smoke tests).
+- Verification: `npm run typecheck` and `npm run build:dev` pass; bundle is ~367 kB initial. `npm audit` still reports 91 vulnerabilities, mostly Angular 14/build-toolchain transitive packages.
 - Blocker/risk: "replace all dependencies" includes Angular itself + build toolchain; this is a full framework rewrite. Needs incremental migration and clear parity tests.
