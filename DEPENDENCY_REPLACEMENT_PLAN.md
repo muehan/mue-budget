@@ -3,7 +3,7 @@
 Goal: replace third-party runtime/build dependencies with in-repo code to eliminate external dependency vulnerabilities. This is effectively a staged rewrite; do it incrementally to keep the app working.
 
 ## Current dependency surface (audit)
-- Framework/runtime: `@angular/*` (core/common/router/compiler/platform-browser), `zone.js`, `rxjs`, `tslib`
+- Framework/runtime: `@angular/*` (core/router/compiler/platform-browser; common remains only as an Angular platform peer), `zone.js`, `rxjs`, `tslib`
 - State: app-owned `src/app/store/ngrx-mini.ts` + `AppStoreService`; no `@ngrx/*`
 - UI: app-owned `ui-*` templates/styles + `UiDialogService`/`UiModule`; no Material/CDK/animations
 - Backend: Firebase Auth/Realtime Database REST clients in `src/app/core`; no Firebase SDK/AngularFire
@@ -64,8 +64,9 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [x] Remove `@angular/material`, `@angular/cdk`, `@angular/animations` from `package.json`.
 - [ ] Acceptance: UI renders and forms/dialogs function (runtime smoke test still TODO).
 
-### Phase 6 - Replace Angular router/common/platform (TODO, large)
-- [x] Replace reactive/template forms with `src/app/core/forms.ts` + `AppFormControlDirective`; remove `@angular/forms`.
+### Phase 6 - Replace Angular router/platform (TODO, large)
+- [x] Replace reactive/template forms with `src/app/core/forms.ts` + `AppFormControlDirective`; remove `@angular/forms` source dependency.
+- [x] Replace `@angular/common` template surface with `AppCommonModule` (`appIf`, `appFor`, `appAsync`, `appNumber`, `appDate`) and native style bindings; remove source imports from app code.
 - [ ] Implement custom router (route table, outlet, navigation, guards) and template bindings.
 - [ ] Replace DI/bootstrap/module system with explicit composition.
 - [ ] Migrate components one feature at a time: auth -> shared shell -> transactions -> reporting -> shopping-list.
@@ -86,13 +87,14 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [ ] Mark all steps DONE.
 
 ## Recommended next slice (smallest real progress)
-Replace `@angular/common` pipes/directives (`async`, `ngIf`, `ngFor`) with app-owned pipes/directives, then remove the package from source imports; routing and bootstrap remain Angular until later slices.
+Replace `@angular/router` with a small in-repo route table, `routerLink`/`router-outlet` directives, and guard-aware navigation; keep `@angular/core` + platform-browser for bootstrap until the final slice.
 
 ## Status summary
 - DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire removed from source); Phase 5 (Angular Material/CDK/animations removed from source and deps); Phase 3 source migration (RxJS imports replaced by `src/app/core/rx.ts`).
 - IN PROGRESS: Phase 1 (seams exist but RouterLike/StoreLike contracts not formalized); Phase 3 package removal (rxjs remains as Angular framework peer).
 - DONE: Phase 7 test/lint scaffolding cleanup (karma/jasmine/protractor/tslint/e2e files, scripts, and dev deps removed; `typecheck` script added).
 - DONE: Forms replacement (`@angular/forms` removed from source and `package.json`; app-owned `UntypedFormGroup`, `UntypedFormControl`, `Validators.required`, and `AppFormControlDirective`).
-- TODO: Phase 6 remaining Angular runtime (`@angular/common`, router, bootstrap/DI), remaining Phase 7 (Angular CLI/build-angular), Phase 8 (audit/runtime smoke tests).
-- Verification: `npm run typecheck` and `npm run build:dev` pass; bundle dropped to ~326 kB initial. `npm audit` still reports 91 vulnerabilities, mostly Angular 14/build-toolchain transitive packages.
+- DONE: Common template replacement (`AppCommonModule`: `appIf`, `appFor`, `appAsync`, `appNumber`, `appDate`; native `[style.*]`; no `@angular/common` source imports; `DOCUMENT` replaced by `APP_DOCUMENT` token).
+- TODO: Phase 6 remaining Angular runtime (`@angular/router`, bootstrap/DI/platform-browser), remaining Phase 7 (Angular CLI/build-angular), Phase 8 (audit/runtime smoke tests).
+- Verification: `npm run typecheck` and `npm run build:dev` pass; bundle dropped to ~310 kB initial. `npm audit` still reports 91 vulnerabilities, mostly Angular 14/build-toolchain transitive packages.
 - Blocker/risk: "replace all dependencies" includes Angular itself + build toolchain; this is a full framework rewrite. Needs incremental migration and clear parity tests.

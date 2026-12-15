@@ -2,7 +2,7 @@
     <h1>Subcategories</h1>
 
     <div class="ui-list" role="list">
-        <div class="ui-list-item" role="listitem" *ngFor="let subcategory of subcategories$ | async">
+        <div class="ui-list-item" role="listitem" *appFor="let subcategory of subcategories$ | appAsync">
             <span class="subcategory">{{ subcategory.name }}</span> -
             <span class="category">{{ subcategory.categoryName }}</span>
             <div class="position-right">

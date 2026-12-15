@@ -1,4 +1,4 @@
-<div *ngIf="isLoggingIn$ | async; else elseBlock">
+<div *appIf="isLoggingIn$ | appAsync; else elseBlock">
     <img class="center" src="assets/gifs/loading.gif">
 </div>
 <ng-template #elseBlock>

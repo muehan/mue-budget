@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SharedModule } from '../../+shared/shared.module';
 import { ReportingRoutingModule } from './reporting-routes.modules';
 import { PerformanceComponent } from './containers/performance/performance.component';
@@ -13,7 +12,6 @@ import { FilterByCategoryPipe } from '../pipes/filter-by-category.pipe';
     FilterByCategoryPipe,
   ],
   imports: [
-    CommonModule,
     SharedModule,
     ReportingRoutingModule,
   ]

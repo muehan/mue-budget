@@ -1,4 +1,4 @@
-<div *ngIf="subCategoryFormGroup">
+<div *appIf="subCategoryFormGroup">
     <form class="example-form" (submit)="$event.preventDefault(); save()">
         <div class="ui-form-field">
             <input class="ui-input" placeholder="Subcategory" [appFormControl]="subCategoryFormGroup.get('subcategoryName')" required>
@@ -6,7 +6,7 @@
         <div class="ui-form-field">
             <select class="ui-input" [appFormControl]="subCategoryFormGroup.get('categoryName')" required>
                 <option value="" disabled>Category</option>
-                <option *ngFor="let category of categeories$ | async" [value]="category.name">{{category.name}}</option>
+                <option *appFor="let category of categeories$ | appAsync" [value]="category.name">{{category.name}}</option>
             </select>
         </div>
 

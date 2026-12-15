@@ -7,14 +7,14 @@
     <div class="ui-form-field full-width">
         <select class="ui-input" [appFormControl]="transactionFormGroup.get('categoryName')" required (change)="categoryChanged($any($event.target).value)">
             <option value="" disabled>Category</option>
-            <option *ngFor="let category of (categeories$ | async)" [value]="category.name">{{ category.name }}</option>
+            <option *appFor="let category of (categeories$ | appAsync)" [value]="category.name">{{ category.name }}</option>
         </select>
     </div>
 
     <div class="ui-form-field full-width">
         <select class="ui-input" [appFormControl]="transactionFormGroup.get('subcategoryName')" required>
             <option value="" disabled>Subcategory</option>
-            <option *ngFor="let subcategory of (subcategeoriesFilterd$ | async)" [value]="subcategory.name">{{ subcategory.name }}</option>
+            <option *appFor="let subcategory of (subcategeoriesFilterd$ | appAsync)" [value]="subcategory.name">{{ subcategory.name }}</option>
         </select>
     </div>
 

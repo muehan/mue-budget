@@ -6,8 +6,8 @@
         <div class="ui-form-field input-form">
             <input class="ui-input" type="password" placeholder="password" [appFormControl]="loginFormGroup.get('password')">
         </div>
-        <button type="button" (click)="login()" [disabled]="isLogIn$ | async" class="ui-button ui-primary btn-login">Login</button>
+        <button type="button" (click)="login()" [disabled]="isLogIn$ | appAsync" class="ui-button ui-primary btn-login">Login</button>
     </form>
 
-    <p class="error-message" *ngIf="error$ | async">{{error$ | async}}</p>
+    <p class="error-message" *appIf="error$ | appAsync">{{error$ | appAsync}}</p>
 </div>

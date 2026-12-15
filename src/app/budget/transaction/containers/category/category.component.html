@@ -2,7 +2,7 @@
     <h1>Categories</h1>
 
     <div class="ui-list" role="list">
-        <div class="ui-list-item" role="listitem" *ngFor="let category of categories$ | async" [ngStyle]="{'background-color': category.color }">{{ category.name }}
+        <div class="ui-list-item" role="listitem" *appFor="let category of categories$ | appAsync" [style.background-color]="category.color">{{ category.name }}
             <div class="position-right">
                 <button class="ui-button icon ui-accent" (click)="edit(category)">
                     <span class="ui-icon">edit</span>

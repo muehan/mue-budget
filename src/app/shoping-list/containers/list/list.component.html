@@ -2,7 +2,7 @@
 <button type="button" class="ui-button fab add-button" (click)="AddNewItem()">Add</button>
 
 <div class="ui-list list">
-    <div class="ui-list-item list-item" *ngFor="let item of items$ | async">
+    <div class="ui-list-item list-item" *appFor="let item of items$ | appAsync">
         <div class="list-item-block">
             <label>
                 <input type="checkbox" [checked]="item.checked" (change)="item.checked = $any($event.target).checked; selectedItem(item)">

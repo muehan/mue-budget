@@ -12,16 +12,16 @@
     </div>
 
     <div class="ui-card-content">
-        <div style="font-weight: bold; margin-bottom: 10px;">Total: {{ totalExpenses$ | async | number:'1.0-2' }}</div>
+        <div style="font-weight: bold; margin-bottom: 10px;">Total: {{ totalExpenses$ | appAsync | appNumber:'1.0-2' }}</div>
 
-        <div *ngFor="let category of categories$ | async">
+        <div *appFor="let category of categories$ | appAsync">
             {{ category.name }}:
-            {{ getExpensesByCategory(category.name) | number:'1.0-2' }}
+            {{ getExpensesByCategory(category.name) | appNumber:'1.0-2' }}
             <div class="ui-list sub-class">
-                <div class="ui-list-item" *ngFor="let subcategory of subCategories | async | filterByCategory: category.name">
-                    <span *ngIf="subcategory">{{subcategory.name}}</span>
-                    <span *ngIf="subcategory">: {{ getExpensesBySubCategory(category.name, subcategory.name) | number:'1.0-2'}}</span>
-                    <span *ngIf="subcategory">| ({{ getAverageExpensesBySubCategory(category.name, subcategory.name) | number:'1.0-2' }})</span>
+                <div class="ui-list-item" *appFor="let subcategory of subCategories | appAsync | filterByCategory: category.name">
+                    <span *appIf="subcategory">{{subcategory.name}}</span>
+                    <span *appIf="subcategory">: {{ getExpensesBySubCategory(category.name, subcategory.name) | appNumber:'1.0-2'}}</span>
+                    <span *appIf="subcategory">| ({{ getAverageExpensesBySubCategory(category.name, subcategory.name) | appNumber:'1.0-2' }})</span>
                 </div>
             </div>
         </div>

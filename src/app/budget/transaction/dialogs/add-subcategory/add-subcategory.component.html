@@ -5,7 +5,7 @@
     <div class="ui-form-field">
         <select class="ui-input" [appFormControl]="subCategoryFormGroup.get('categoryName')" required>
             <option value="" disabled>Category</option>
-            <option *ngFor="let category of categeories$ | async" [value]="category.name">{{category.name}}</option>
+            <option *appFor="let category of categeories$ | appAsync" [value]="category.name">{{category.name}}</option>
         </select>
     </div>
 

@@ -1,13 +1,13 @@
 <div class="ui-list" style="padding-top: 0;">
-    <div class="ui-list-item mue-list-item" *ngFor="let transaction of transactions$ | async"
-                   [ngStyle]="{'background-color': getCategoryColor(transaction.category)}">
+    <div class="ui-list-item mue-list-item" *appFor="let transaction of transactions$ | appAsync"
+                   [style.background-color]="getCategoryColor(transaction.category)">
         <div style="display: flex;">
             <div class="value-box">
                 <div class="ui-line value-box-inner">{{transaction.value}}</div>
             </div>
             <div>
                 <div class="ui-line">{{transaction.subCategory}}</div>
-                <div class="ui-line" style="font-size: 10px;">{{transaction.category}} - {{transaction.date | date}}</div>
+                <div class="ui-line" style="font-size: 10px;">{{transaction.category}} - {{transaction.date | appDate}}</div>
             </div>
         </div>
 

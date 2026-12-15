@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SharedModule } from '../../+shared/shared.module';
 import { TransactionsComponent } from './containers/transactions/transactions.component';
 import { CategoryComponent } from './containers/category/category.component';
@@ -25,7 +24,6 @@ import { EditTransactionComponent } from './dialogs/edit-transaction/edit-transa
         EditTransactionComponent,
     ],
     imports: [
-        CommonModule,
         SharedModule,
         TransactionRoutingModule,
     ]

@@ -1,13 +1,13 @@
-import { DOCUMENT } from '@angular/common';
 import {
   ApplicationRef,
   ComponentFactoryResolver,
   Inject,
   Injectable,
   Injector,
+  InjectionToken,
   Type,
 } from '@angular/core';
-import { InjectionToken } from '@angular/core';
+import { APP_DOCUMENT } from './document';
 import { Observable, Subject } from './rx';
 
 export const UI_DIALOG_DATA = new InjectionToken<any>('UI_DIALOG_DATA');
@@ -52,7 +52,7 @@ export class UiDialogService {
     private resolver: ComponentFactoryResolver,
     private injector: Injector,
     private appRef: ApplicationRef,
-    @Inject(DOCUMENT) private document: Document,
+    @Inject(APP_DOCUMENT) private document: Document,
   ) {}
 
   open<T, R = any>(component: Type<T>, config: UiDialogConfig = {}): UiDialogRef<R> {
