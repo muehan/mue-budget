@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { UiDialogRef } from '../../../../core/ui-dialog.service';
 
 @Component({
   selector: 'mue-add-category',
@@ -15,7 +15,7 @@ export class AddCategoryComponent implements OnInit {
   private selectedColor: string;
 
   constructor(
-    public dialogRef: MatDialogRef<AddCategoryComponent>, ) { }
+    public dialogRef: UiDialogRef<any>, ) { }
 
   ngOnInit() {
   }

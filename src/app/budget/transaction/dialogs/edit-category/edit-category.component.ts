@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from "@angular/core";
 import { UntypedFormControl } from "@angular/forms";
-import { MatDialogRef, MAT_DIALOG_DATA } from "@angular/material/dialog";
+import { UiDialogRef, UI_DIALOG_DATA } from '../../../../core/ui-dialog.service';
 import { Category } from "../../model/categroy";
 
 export interface IEditCatalogData {
@@ -19,8 +19,8 @@ export class EditCategoryComponent implements OnInit {
   private selectedColor: string;
 
   constructor(
-    public dialogRef: MatDialogRef<EditCategoryComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: IEditCatalogData
+    public dialogRef: UiDialogRef<any>,
+    @Inject(UI_DIALOG_DATA) public data: IEditCatalogData
   ) {
     this.category = data.category;
   }

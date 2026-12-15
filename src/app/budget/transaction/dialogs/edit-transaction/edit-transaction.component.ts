@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { UiDialogRef, UI_DIALOG_DATA } from '../../../../core/ui-dialog.service';
 import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { Transaction } from '../../model/transaction';
@@ -28,15 +28,15 @@ export class EditTransactionComponent implements OnInit {
   );
 
   constructor(
-    public dialogRef: MatDialogRef<EditTransactionComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: IEditTransactionData) { }
+    public dialogRef: UiDialogRef<any>,
+    @Inject(UI_DIALOG_DATA) public data: IEditTransactionData) { }
 
   ngOnInit() {
     this.transactionFormGroup = new UntypedFormGroup({
       'valueForm': new UntypedFormControl(this.data.transaction.value, [Validators.required]),
       'categoryNameForm': new UntypedFormControl(this.data.transaction.category, [Validators.required]),
       'subcategoryName': new UntypedFormControl(this.data.transaction.subCategory, [Validators.required]),
-      'dateForm': new UntypedFormControl(new Date(this.data.transaction.date), [Validators.required]),
+      'dateForm': new UntypedFormControl(toDateInputValue(new Date(this.data.transaction.date)), [Validators.required]),
     });
   }
 
@@ -53,16 +53,17 @@ export class EditTransactionComponent implements OnInit {
     this.dialogRef.close(result);
   }
 
-  public categoryChanged ($event){
-    this.subcategeoriesFilterd$ = this.data.subcategeories$
-    .pipe(
-      map(x => {
-        return x.filter(sub => sub.categoryName == $event.value);
-      })
+  public categoryChanged(categoryName: string) {
+    this.subcategeoriesFilterd$ = this.data.subcategeories$.pipe(
+      map(x => x.filter(sub => sub.categoryName == categoryName))
     );
   }
 
   public close() {
     this.dialogRef.close();
   }
+}
+
+function toDateInputValue(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }

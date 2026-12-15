@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { Observable } from '../../../core/rx';
 import { ShoppingItem } from "../../models/shopping-item";
-import { MatDialog } from "@angular/material/dialog";
+import { UiDialogService } from "../../../core/ui-dialog.service";
 import { ListService } from "../../services/list.service";
 import { AddItemDialogComponent } from "../../dialogs/add-item/add-item.component";
 
@@ -13,7 +13,7 @@ import { AddItemDialogComponent } from "../../dialogs/add-item/add-item.componen
 export class ListComponent implements OnInit {
   public items$: Observable<ShoppingItem[]>;
 
-  constructor(public dialog: MatDialog, private listService: ListService) {}
+  constructor(public dialog: UiDialogService, private listService: ListService) {}
 
   ngOnInit() {
     this.listService.initialize();
@@ -30,7 +30,6 @@ export class ListComponent implements OnInit {
   }
 
   selectedItem(item) {
-    item.checked === true ? (item.checked = false) : (item.checked = true);
     this.listService.update(item);
   }
 

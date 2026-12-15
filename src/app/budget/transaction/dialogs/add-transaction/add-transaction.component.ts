@@ -1,7 +1,7 @@
 import { map } from '../../../../core/rx';
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { UiDialogRef } from '../../../../core/ui-dialog.service';
 import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { Subcategory } from '../../model/subcategory';
@@ -19,7 +19,7 @@ export class AddTransactionComponent implements OnInit {
     'valueForm': new UntypedFormControl('', [Validators.required]),
     'categoryName': new UntypedFormControl('', [Validators.required]),
     'subcategoryName': new UntypedFormControl('', [Validators.required]),
-    'dateForm': new UntypedFormControl(new Date(), [Validators.required]),
+    'dateForm': new UntypedFormControl(toDateInputValue(new Date()), [Validators.required]),
   });
 
   public categeories$: Observable<Category[]> = this.categoryService.getAll();
@@ -27,7 +27,7 @@ export class AddTransactionComponent implements OnInit {
   public subcategeoriesFilterd$: Observable<Subcategory[]> = this.subcategeories$;
 
   constructor(
-    public dialogRef: MatDialogRef<AddTransactionComponent>,
+    public dialogRef: UiDialogRef<any>,
     public categoryService: CategoryService,
     public subcategoryService: SubcategoryService) { }
 
@@ -50,12 +50,13 @@ export class AddTransactionComponent implements OnInit {
     this.dialogRef.close();
   }
 
-  public categoryChanged ($event){
-    this.subcategeoriesFilterd$ = this.subcategeories$
-    .pipe(
-      map(x => {
-        return x.filter(sub => sub.categoryName == $event.value);
-      })
+  public categoryChanged(categoryName: string) {
+    this.subcategeoriesFilterd$ = this.subcategeories$.pipe(
+      map(x => x.filter(sub => sub.categoryName == categoryName))
     );
   }
+}
+
+function toDateInputValue(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }

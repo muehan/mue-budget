@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { Observable } from '../../../../core/rx';
 import { Subcategory } from "../../model/subcategory";
-import { MatDialog } from "@angular/material/dialog";
+import { UiDialogService } from '../../../../core/ui-dialog.service';
 import { AddSubcategoryComponent } from "../../dialogs/add-subcategory/add-subcategory.component";
 import { EditSubcategoryComponent } from "../../dialogs/edit-subcategory/edit-subcategory.component";
 import { CategoryService } from "../../services/category.service";
@@ -18,7 +18,7 @@ export class SubcategoryComponent implements OnInit {
   constructor(
     public categoryService: CategoryService,
     public subcategoryService: SubcategoryService,
-    private dialog: MatDialog) {
+    private dialog: UiDialogService) {
   }
 
   ngOnInit() {}

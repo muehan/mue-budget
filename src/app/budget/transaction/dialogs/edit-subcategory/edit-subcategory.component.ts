@@ -1,6 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { UiDialogRef, UI_DIALOG_DATA } from '../../../../core/ui-dialog.service';
 import { Category } from '../../model/categroy';
 import { Subcategory } from '../../model/subcategory';
 import { Observable } from '../../../../core/rx';
@@ -22,9 +22,9 @@ export class EditSubcategoryComponent implements OnInit {
   public subCategoryFormGroup: UntypedFormGroup;
 
   constructor(
-    public dialogRef: MatDialogRef<EditSubcategoryComponent>,
+    public dialogRef: UiDialogRef<any>,
     public categoryService: CategoryService,
-    @Inject(MAT_DIALOG_DATA) public data: IEditSubcategoryData)
+    @Inject(UI_DIALOG_DATA) public data: IEditSubcategoryData)
     { }
 
   ngOnInit() {

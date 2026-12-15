@@ -38,9 +38,8 @@ export class ListService {
   }
 
   public update(item: ShoppingItem) {
-    let key = item.$key;
-    delete item.$key;
-    this.db.update('items', key, item as any);
+    const { $key, ...value } = item;
+    this.db.update('items', $key, value as any);
   }
 
   public removeCheckedItems() {

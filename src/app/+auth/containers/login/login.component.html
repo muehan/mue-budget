@@ -1,14 +1,13 @@
 <div class="container">
     <form class="login-container" [formGroup]="loginFormGroup">
-        <mat-form-field class="input-form">
-            <input type="text" matInput placeholder="email" formControlName="mail">
-        </mat-form-field>
-        <mat-form-field class="input-form">
-            <input type="password" matInput placeholder="password" formControlName="password">
-        </mat-form-field>
-        <button (click)="login()" [disabled]="isLogIn$ | async" class="btn-login" mat-raised-button>Login</button>
+        <div class="ui-form-field input-form">
+            <input class="ui-input" type="text" placeholder="email" formControlName="mail">
+        </div>
+        <div class="ui-form-field input-form">
+            <input class="ui-input" type="password" placeholder="password" formControlName="password">
+        </div>
+        <button type="button" (click)="login()" [disabled]="isLogIn$ | async" class="ui-button ui-primary btn-login">Login</button>
     </form>
 
     <p class="error-message" *ngIf="error$ | async">{{error$ | async}}</p>
-
 </div>

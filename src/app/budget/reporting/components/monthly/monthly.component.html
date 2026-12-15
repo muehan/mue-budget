@@ -1,36 +1,29 @@
-<mat-card style="margin-top: 5px;"
-          ng-if="!isTransactionLoading$">
-    <mat-card-header>
-        <mat-card-title>Monthly expenses</mat-card-title>
-        <mat-card-subtitle>current year: {{ selectedYear }}</mat-card-subtitle>
-        <mat-card-subtitle>current month: {{ selectedMonth }}</mat-card-subtitle>
-        <button mat-icon-button>
-            <mat-icon aria-label="next month button"
-                      (click)="previousMonth()">arrow_back_ios</mat-icon>
+<div class="ui-card" style="margin-top: 5px;">
+    <div class="ui-card-header">
+        <span class="ui-card-title">Monthly expenses</span>
+        <span class="ui-card-subtitle">current year: {{ selectedYear }}</span>
+        <span class="ui-card-subtitle">current month: {{ selectedMonth }}</span>
+        <button class="ui-button icon" (click)="previousMonth()">
+            <span class="ui-icon" aria-label="next month button">arrow_back_ios</span>
         </button>
-        <button mat-icon-button>
-            <mat-icon aria-label="next month button"
-                      (click)="nextMonth()">arrow_forward_ios</mat-icon>
+        <button class="ui-button icon" (click)="nextMonth()">
+            <span class="ui-icon" aria-label="next month button">arrow_forward_ios</span>
         </button>
-    </mat-card-header>
+    </div>
 
-    <!-- {{ getExpensesByCategory2("Haushalt") | async | number:'1.0-2' }} -->
-
-    <mat-card-content>
+    <div class="ui-card-content">
         <div style="font-weight: bold; margin-bottom: 10px;">Total: {{ totalExpenses$ | async | number:'1.0-2' }}</div>
-       
+
         <div *ngFor="let category of categories$ | async">
             {{ category.name }}:
             {{ getExpensesByCategory(category.name) | number:'1.0-2' }}
-            <mat-list class="sub-class">
-            <mat-list-item *ngFor="let subcategory of subCategories | async | filterByCategory: category.name">
+            <div class="ui-list sub-class">
+                <div class="ui-list-item" *ngFor="let subcategory of subCategories | async | filterByCategory: category.name">
                     <span *ngIf="subcategory">{{subcategory.name}}</span>
                     <span *ngIf="subcategory">: {{ getExpensesBySubCategory(category.name, subcategory.name) | number:'1.0-2'}}</span>
                     <span *ngIf="subcategory">| ({{ getAverageExpensesBySubCategory(category.name, subcategory.name) | number:'1.0-2' }})</span>
-                </mat-list-item>
-            </mat-list>
+                </div>
+            </div>
         </div>
-    </mat-card-content>
-</mat-card>
-
-<!-- <div style="display: hidden;">{{ trigger() }}</div> -->
+    </div>
+</div>

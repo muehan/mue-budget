@@ -1,20 +1,18 @@
 <div class="container">
     <h1>Categories</h1>
 
-    <mat-list role="list">
-        <mat-list-item role="listitem" *ngFor="let category of categories$ | async" [ngStyle]="{'background-color': category.color }">{{ category.name }}
+    <div class="ui-list" role="list">
+        <div class="ui-list-item" role="listitem" *ngFor="let category of categories$ | async" [ngStyle]="{'background-color': category.color }">{{ category.name }}
             <div class="position-right">
-                <button mat-icon-button color="accent" (click)="edit(category)">
-                    <mat-icon aria-label="icon-button with a delete icon">edit</mat-icon>
+                <button class="ui-button icon ui-accent" (click)="edit(category)">
+                    <span class="ui-icon">edit</span>
                 </button>
-
-                <button mat-icon-button color="warn" (click)="remove(category)">
-                    <mat-icon aria-label="icon-button with a delete icon">delete</mat-icon>
+                <button class="ui-button icon ui-warn" (click)="remove(category)">
+                    <span class="ui-icon">delete</span>
                 </button>
-
             </div>
-        </mat-list-item>
-    </mat-list>
+        </div>
+    </div>
 
-    <button mat-fab class="create-button" color="primary" (click)="create()">Add</button>
+    <button class="ui-button fab ui-primary create-button" (click)="create()">Add</button>
 </div>

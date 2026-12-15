@@ -1,52 +1,33 @@
-<mat-list style="padding-top: 0;">
-    <mat-list-item *ngFor="let transaction of transactions$ | async"
-                   [ngStyle]="{'background-color': getCategoryColor(transaction.category)}"
-                   class="mue-list-item">
-        <!-- <span style="min-width: 80px;">{{ transaction.value }}.- </span>
-        <span style="min-width: 140px;">{{ transaction.subCategory }}</span>
-        <span>{{transaction.category}}</span> -->
-
+<div class="ui-list" style="padding-top: 0;">
+    <div class="ui-list-item mue-list-item" *ngFor="let transaction of transactions$ | async"
+                   [ngStyle]="{'background-color': getCategoryColor(transaction.category)}">
         <div style="display: flex;">
-
             <div class="value-box">
-                <div class="value-box-inner" mat-line>{{transaction.value}}</div>
+                <div class="ui-line value-box-inner">{{transaction.value}}</div>
             </div>
-
             <div>
-                <div mat-line>{{transaction.subCategory}}</div>
-                <div mat-line style="font-size: 10px;">{{transaction.category}} - {{transaction.date | date}}</div>
+                <div class="ui-line">{{transaction.subCategory}}</div>
+                <div class="ui-line" style="font-size: 10px;">{{transaction.category}} - {{transaction.date | date}}</div>
             </div>
         </div>
 
         <div class="position-right">
-            <mat-menu #appMenu="matMenu">
-
-                <button mat-menu-item
-                        color="accent"
-                        (click)="edit(transaction)">
-                    <mat-icon aria-label="icon-button with a delete icon">edit</mat-icon> Edit
+            <ui-menu #appMenu="uiMenu">
+                <button class="ui-button ui-accent" (click)="edit(transaction)">
+                    <span class="ui-icon">edit</span> Edit
                 </button>
-
-                <button mat-menu-item
-                        color="warn"
-                        (click)="remove(transaction)">
-                    <mat-icon aria-label="icon-button with a delete icon">delete</mat-icon> Delete
+                <button class="ui-button ui-warn" (click)="remove(transaction)">
+                    <span class="ui-icon">delete</span> Delete
                 </button>
-            </mat-menu>
-
-            <button mat-icon-button
-                    [matMenuTriggerFor]="appMenu">
-                <mat-icon>more_vert</mat-icon>
+            </ui-menu>
+            <button class="ui-button icon" (click)="appMenu.toggle()">
+                <span class="ui-icon">more_vert</span>
             </button>
         </div>
-    </mat-list-item>
-    <mat-list-item>
-        <span class="load-button"
-              (click)="expand()">load more</span>
-    </mat-list-item>
-</mat-list>
+    </div>
+    <div class="ui-list-item">
+        <span class="load-button" (click)="expand()">load more</span>
+    </div>
+</div>
 
-<button mat-fab
-        class="create-button"
-        color="primary"
-        (click)="create()">Add</button>
+<button class="ui-button fab ui-primary create-button" (click)="create()">Add</button>

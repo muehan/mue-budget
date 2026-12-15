@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, Validators, UntypedFormGroup } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { UiDialogRef } from '../../../../core/ui-dialog.service';
 import { Observable } from '../../../../core/rx';
 import { Category } from '../../model/categroy';
 import { CategoryService } from '../../services/category.service';
@@ -20,7 +20,7 @@ export class AddSubcategoryComponent implements OnInit {
   public categeories$: Observable<Category[]> = this.categoryService.getAll();
 
   constructor(
-    public dialogRef: MatDialogRef<AddSubcategoryComponent>,
+    public dialogRef: UiDialogRef<any>,
     public categoryService: CategoryService,
   ) { }
 

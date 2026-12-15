@@ -40,11 +40,11 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [x] Remove `@ngrx/*` from code and `package.json`.
 - [x] Acceptance: `ng build --configuration=test` succeeds; login/guard flow wired (runtime smoke test still TODO).
 
-### Phase 3 - Replace RxJS usage with custom observables (TODO)
-- [ ] Implement tiny observable utilities used: `BehaviorSubject`/`Observable`-lite, `map/switchMap/filter/tap` helpers (or convert to async/Promise+signals).
-- [ ] Migrate services/components off `rxjs` operators.
-- [ ] Remove `rxjs` dependency.
-- [ ] Acceptance: CRUD streams still update UI.
+### Phase 3 - Replace RxJS usage with custom observables (SOURCE DONE)
+- [x] Implement tiny observable utilities used: `BehaviorSubject`/`Observable`-lite, `map/switchMap/filter/tap/distinctUntilChanged` helpers in `src/app/core/rx.ts`.
+- [x] Migrate services/components off `rxjs` operators and imports (no `from 'rxjs'` in `src/app`).
+- [ ] Remove `rxjs` dependency (still required by Angular framework internals until Phase 6).
+- [ ] Acceptance: CRUD streams still update UI (runtime smoke test still TODO).
 
 ### Phase 4 - Replace Firebase/AngularFire with own data/auth layer (IN PROGRESS)
 - [x] Implement Firebase REST client for Realtime DB (fetch + auth token, polling) matching current API.
@@ -55,13 +55,14 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [ ] Move config out of SDK init; keep env config (still uses `environment.firebaseConfig`).
 - [ ] Acceptance: login + CRUD + realtime updates work (needs runtime smoke test).
 
-### Phase 5 - Replace Angular Material / UI components (IN PROGRESS)
+### Phase 5 - Replace Angular Material / UI components (DONE)
 - [x] Replace MCC color picker with native `<input type="color">` in category dialogs; remove `MccColorPickerModule`.
 - [x] Remove `material-community-components` and `mat-color-picker` from `package.json` (code no longer uses them).
-- [ ] Build minimal design-system components/directives for used elements: button, icon, input/form-field, select, list, dialog, datepicker, card, toolbar/sidenav/menu.
-- [ ] Replace Material imports in `SharedModule` with own components; update templates.
-- [ ] Remove `@angular/material`, `@angular/cdk`.
-- [ ] Acceptance: UI renders and forms/dialogs function.
+- [x] Replace Material templates with native elements and app-owned CSS classes (`ui-*`); use native `<select>`, `<input type="date">`, `<input type="checkbox">`, `<details>`.
+- [x] Replace Material dialog API with `UiDialogService`/`UiDialogRef`/`UI_DIALOG_DATA` (`src/app/core/ui-dialog.service.ts`).
+- [x] Replace Material imports in `SharedModule` with `UiModule`; remove `BrowserAnimationsModule`.
+- [x] Remove `@angular/material`, `@angular/cdk`, `@angular/animations` from `package.json`.
+- [ ] Acceptance: UI renders and forms/dialogs function (runtime smoke test still TODO).
 
 ### Phase 6 - Replace Angular router/common/forms/platform (TODO, large)
 - [ ] Implement custom router (route table, outlet, navigation, guards) and template bindings.
@@ -87,8 +88,8 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 Start with **Phase 2 (replace NgRx)** because it is isolated (auth-only state, ~23 refs) and removes 3 packages with no UI rewrite.
 
 ## Status summary
-- DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire/NgRx removed from source).
-- IN PROGRESS: Phase 1 (seams exist but RouterLike/StoreLike contracts not formalized), Phase 5 (MCC color picker removed/replaced; Angular Material still in use).
-- TODO: Phase 3 (RxJS), Phase 6 (Angular runtime), Phase 7 (toolchain), Phase 8 (lockfile cleanup/audit).
-- Verification: `npm run build:dev` passes on current changes.
+- DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire removed from source); Phase 5 (Angular Material/CDK/animations removed from source and deps); Phase 3 source migration (RxJS imports replaced by `src/app/core/rx.ts`).
+- IN PROGRESS: Phase 1 (seams exist but RouterLike/StoreLike contracts not formalized); Phase 3 package removal (rxjs remains as Angular framework peer).
+- TODO: Phase 6 (Angular runtime), Phase 7 (toolchain), Phase 8 (lockfile cleanup/audit/runtime smoke tests).
+- Verification: `npm run build:dev` passes after Material removal; bundle dropped from ~936 kB to ~367 kB initial.
 - Blocker/risk: "replace all dependencies" includes Angular itself + build toolchain; this is a full framework rewrite. Needs incremental migration and clear parity tests.

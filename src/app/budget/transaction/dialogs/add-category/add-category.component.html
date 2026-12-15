@@ -1,11 +1,10 @@
 <form class="category-form">
-    <mat-form-field class="full-width">
-        <input matInput placeholder="Category" [formControl]="category">
-    </mat-form-field>
-
-    <mat-form-field class="full-width">
-        <input matInput type="color" placeholder="Color" (input)="colorSelected($any($event.target).value)">
-    </mat-form-field>
+    <div class="ui-form-field full-width">
+        <input class="ui-input" placeholder="Category" [formControl]="category">
+    </div>
+    <div class="ui-form-field full-width">
+        <input class="ui-input" type="color" placeholder="Color" (input)="colorSelected($any($event.target).value)">
+    </div>
 </form>
-<button type="button" mat-raised-button color="primary" (click)="create()">Create</button>
-<button type="button" mat-raised-button color="primary" style="float: right;" (click)="close()">Close</button>
+<button type="button" class="ui-button ui-primary" (click)="create()">Create</button>
+<button type="button" class="ui-button ui-primary" style="float: right;" (click)="close()">Close</button>

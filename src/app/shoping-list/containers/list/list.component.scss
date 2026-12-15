@@ -12,10 +12,6 @@
     float: right;
 }
 
-.mat-mini-fab:not([class*=mat-elevation-z]) {
-    box-shadow: none;
-}
-
 .clear-button {
     position: fixed;
     right: 20px;
@@ -41,8 +37,4 @@
 .list-item-text {
     line-height: 48px;
     margin-left: 8px;
-}
-
-.mat-mini-fab .mat-button-wrapper {
-    line-height: 0;
 }

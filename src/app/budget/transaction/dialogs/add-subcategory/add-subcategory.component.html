@@ -1,15 +1,14 @@
 <form class="example-form" [formGroup]="subCategoryFormGroup" (ngSubmit)="create()">
-    <mat-form-field>
-        <input matInput placeholder="Subcategory" formControlName="subcategoryName" required>
-    </mat-form-field>
-    <mat-form-field>
-        <mat-select placeholder="Category" formControlName="categoryName" required>
-            <mat-option *ngFor="let category of categeories$ | async" [value]="category.name">
-                {{category.name}}
-            </mat-option>
-        </mat-select>
-    </mat-form-field>
+    <div class="ui-form-field">
+        <input class="ui-input" placeholder="Subcategory" formControlName="subcategoryName" required>
+    </div>
+    <div class="ui-form-field">
+        <select class="ui-input" formControlName="categoryName" required>
+            <option value="" disabled>Category</option>
+            <option *ngFor="let category of categeories$ | async" [value]="category.name">{{category.name}}</option>
+        </select>
+    </div>
 
-    <button type="submit" mat-raised-button color="primary">Create</button>
-    <button type="button" mat-raised-button color="primary" style="float: right;" (click)="close()">Close</button>
+    <button type="submit" class="ui-button ui-primary">Create</button>
+    <button type="button" class="ui-button ui-primary" style="float: right;" (click)="close()">Close</button>
 </form>

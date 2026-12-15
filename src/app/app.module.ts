@@ -6,7 +6,6 @@ import { AppComponent } from './app.component';
 import { SharedModule } from './+shared/shared.module';
 import { AuthModule } from './+auth/auth.module';
 import { AuthEffects } from './+auth/effects/auth.effects';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BudgetModule } from './budget/budget.module';
 import { HomeComponent } from './containers/home/home.component';
 import { MainTemplateComponent } from './containers/main-template/main-template.component';
@@ -24,7 +23,6 @@ import { AppStore } from './store/app-store.service';
   ],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule,
     AppRoutingModule,
     SharedModule,
     AuthModule,

@@ -1,7 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { BehaviorSubject, Observable, Subscription } from '../../../../core/rx';
 import { Transaction } from "../../model/transaction";
-import { MatDialog } from "@angular/material/dialog";
+import { UiDialogService } from '../../../../core/ui-dialog.service';
 import { AddTransactionComponent } from "../../dialogs/add-transaction/add-transaction.component";
 import { EditTransactionComponent } from "../../dialogs/edit-transaction/edit-transaction.component";
 import { Category } from "../../model/categroy";
@@ -30,7 +30,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   public categories: Category[] = new Array<Category>();
 
   constructor(
-    public dialog: MatDialog,
+    public dialog: UiDialogService,
     public transactionService: TransactionService,
     public categoryService: CategoryService,
     public subCategoryService: SubcategoryService

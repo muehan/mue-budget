@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import { MatDialog } from "@angular/material/dialog";
+import { UiDialogService } from "../../core/ui-dialog.service";
 import { AddTransactionComponent } from "../../budget/transaction/dialogs/add-transaction/add-transaction.component";
 import { TransactionService } from "src/app/budget/transaction/services/transaction.service";
 
@@ -12,7 +12,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   constructor(
     public transactionService: TransactionService,
-    public dialog: MatDialog) {}
+    public dialog: UiDialogService) {}
 
   ngOnInit(
     

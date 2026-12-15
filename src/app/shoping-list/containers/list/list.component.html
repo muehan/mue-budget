@@ -1,12 +1,13 @@
-<button type="button" class="clear-button" (click)="removeChecked()" mat-fab>clear</button>
-<button type="button" class="add-button" mat-fab (click)="AddNewItem()">Add</button>
+<button type="button" class="ui-button fab clear-button" (click)="removeChecked()">clear</button>
+<button type="button" class="ui-button fab add-button" (click)="AddNewItem()">Add</button>
 
-<mat-selection-list #itemList class="list">
-    <mat-list-item class="list-item" *ngFor="let item of items$ | async">
+<div class="ui-list list">
+    <div class="ui-list-item list-item" *ngFor="let item of items$ | async">
         <div class="list-item-block">
-            <mat-checkbox [(ngModel)]="item.checked" (click)="selectedItem(item)">
+            <label>
+                <input type="checkbox" [(ngModel)]="item.checked" (ngModelChange)="selectedItem(item)">
                 <span class="list-item-text">{{ item.value }}</span>
-            </mat-checkbox>
+            </label>
         </div>
-    </mat-list-item>
-</mat-selection-list>
+    </div>
+</div>

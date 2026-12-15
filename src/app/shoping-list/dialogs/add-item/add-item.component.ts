@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { MatDialogRef } from '@angular/material/dialog';
+import { UiDialogRef } from '../../../core/ui-dialog.service';
 
 @Component({
   selector: 'mue-add-item',
@@ -11,7 +11,7 @@ export class AddItemDialogComponent implements OnInit {
   public newItem: string;
 
   constructor(
-      public dialogRef: MatDialogRef<AddItemDialogComponent>
+      public dialogRef: UiDialogRef<any>
   ) { }
 
   ngOnInit() { }
