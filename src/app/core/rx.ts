@@ -47,6 +47,7 @@ export class Observable<T> {
   pipe(...ops: Array<(source: Observable<any>) => Observable<any>>): Observable<any> {
     return ops.reduce((prev, op) => op(prev), this as any);
   }
+  [Symbol.observable as any]() { return this; }
 }
 
 export class Subject<T> extends Observable<T> {
