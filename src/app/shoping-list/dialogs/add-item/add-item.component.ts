@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from 'src/framework/core';
 import { UiDialogRef } from '../../../core/ui-dialog.service';
 
 @Component({

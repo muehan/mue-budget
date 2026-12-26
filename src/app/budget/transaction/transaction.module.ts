@@ -1,8 +1,7 @@
-import { NgModule } from '@angular/core';
+import { NgModule } from 'src/framework/core';
 import { SharedModule } from '../../+shared/shared.module';
 import { TransactionsComponent } from './containers/transactions/transactions.component';
 import { CategoryComponent } from './containers/category/category.component';
-import { TransactionRoutingModule } from './transaction-routes.modules';
 import { AddCategoryComponent } from './dialogs/add-category/add-category.component';
 import { EditCategoryComponent } from './dialogs/edit-category/edit-category.component';
 import { SubcategoryComponent } from './containers/subcategory/subcategory.component';
@@ -25,7 +24,6 @@ import { EditTransactionComponent } from './dialogs/edit-transaction/edit-transa
     ],
     imports: [
         SharedModule,
-        TransactionRoutingModule,
     ]
 })
 export class TransactionModule { }

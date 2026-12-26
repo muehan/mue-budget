@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from 'src/framework/core';
 import { AuthService } from "../services/auth.service";
 import { AuthActions } from "../actions";
 import { LoginFailer, LoginSuccess } from "../actions/auth-actions";

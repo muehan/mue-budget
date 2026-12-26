@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit } from 'src/framework/core';
 import { AppStore } from "./store/app-store.service";
 import { AuthEffects } from "./+auth/effects/auth.effects";
 import { getIsAuthenticated, getLoggingInProgress } from "./+auth/reducers";
@@ -20,7 +20,6 @@ export class AppComponent implements OnInit {
   constructor(private store: AppStore, private authEffects: AuthEffects) {}
 
   ngOnInit(): void {
-    this.isAuthenticated$.pipe(filter((x) => x === true)).subscribe((_) => {})
-      .unsubscribe;
+    // Keep subscription hook for future side effects; auth routing is handled by guards/login.
   }
 }

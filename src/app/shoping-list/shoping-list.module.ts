@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { ShopingListRoutingModule } from './shoping-list-routing.module';
+import { NgModule } from 'src/framework/core';
 import { ListComponent } from './containers/list/list.component';
 import { SharedModule } from '../+shared/shared.module';
 import { AddItemDialogComponent } from './dialogs/add-item/add-item.component';
@@ -11,7 +10,6 @@ import { AddItemDialogComponent } from './dialogs/add-item/add-item.component';
     ],
     imports: [
         SharedModule,
-        ShopingListRoutingModule,
     ]
 })
 export class ShopingListModule { }

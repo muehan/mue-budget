@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit } from 'src/framework/core';
 import { Observable } from '../../../../core/rx';
 import { Subcategory } from "../../model/subcategory";
 import { UiDialogService } from '../../../../core/ui-dialog.service';

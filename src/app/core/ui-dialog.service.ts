@@ -6,7 +6,7 @@ import {
   Injector,
   InjectionToken,
   Type,
-} from '@angular/core';
+} from 'src/framework/core';
 import { APP_DOCUMENT } from './document';
 import { Observable, Subject } from './rx';
 

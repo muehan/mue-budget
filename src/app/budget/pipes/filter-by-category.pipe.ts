@@ -1,4 +1,4 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Pipe, PipeTransform } from 'src/framework/core';
 import { Subcategory } from '../transaction/model/subcategory';
 
 @Pipe({

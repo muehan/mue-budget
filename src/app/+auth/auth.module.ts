@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule } from 'src/framework/core';
 import { SharedModule } from '../+shared/shared.module';
 import { LoginComponent } from './containers/login/login.component';
 import { AuthService } from './services/auth.service';

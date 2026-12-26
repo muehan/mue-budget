@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from 'src/framework/core';
 import { Store } from './ngrx-mini';
 import { APP_REDUCERS, AppState } from './state';
 

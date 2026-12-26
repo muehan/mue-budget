@@ -35,19 +35,22 @@ export class Observable<T> {
       : (observerOrNext || {});
     const sub = new Subscription();
     if (this._subscribe) {
-      const teardown = this._subscribe({
-        next: (v) => { if (observer.next) observer.next(v); },
-        error: (e) => { if (observer.error) observer.error(e); },
-        complete: () => { if (observer.complete) observer.complete(); },
-      });
-      sub.add(teardown);
+      try {
+        const teardown = this._subscribe({
+          next: (v) => { if (!sub['closed'] && observer.next) observer.next(v); },
+          error: (e) => { if (!sub['closed']) { if (observer.error) observer.error(e); else console.error(e); } },
+          complete: () => { if (!sub['closed'] && observer.complete) observer.complete(); },
+        });
+        sub.add(teardown);
+      } catch (e) {
+        if (observer.error) observer.error(e); else console.error(e);
+      }
     }
     return sub;
   }
   pipe(...ops: Array<(source: Observable<any>) => Observable<any>>): Observable<any> {
     return ops.reduce((prev, op) => op(prev), this as any);
   }
-  [Symbol.observable as any]() { return this; }
 }
 
 export class Subject<T> extends Observable<T> {

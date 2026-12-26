@@ -5,7 +5,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   OnDestroy,
-} from "@angular/core";
+} from 'src/framework/core';
 import { switchMap, map, filter, distinctUntilChanged } from '../../../../core/rx';
 import { Transaction } from "../../../transaction/model/transaction";
 import { Subcategory } from "../../../transaction/model/subcategory";

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from 'src/framework/core';
 import { versionInfo } from '../../../version-info';
 
 @Component({

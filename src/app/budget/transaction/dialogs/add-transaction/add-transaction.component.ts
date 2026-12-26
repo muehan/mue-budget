@@ -1,5 +1,5 @@
 import { map } from '../../../../core/rx';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from 'src/framework/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '../../../../core/forms';
 import { UiDialogRef } from '../../../../core/ui-dialog.service';
 import { Observable } from '../../../../core/rx';

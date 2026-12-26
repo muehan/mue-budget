@@ -2,33 +2,16 @@
   "name": "mue-budget",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "node grab-git-info.js && ng serve",
-    "build": "node grab-git-info.js && ng build",
-    "build:dev": "ng build --configuration=test --aot=true",
-    "build:prod": "ng build --configuration production",
+    "build": "node grab-git-info.js && node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs",
+    "build:prod": "node grab-git-info.js && node scripts/build.mjs --prod",
+    "start": "node scripts/build.mjs && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
     "typecheck": "tsc --noEmit -p src/tsconfig.app.json"
   },
   "private": true,
-  "dependencies": {
-    "@angular/common": "^14.0.1",
-    "@angular/compiler": "^14.0.1",
-    "@angular/core": "^14.0.1",
-    "@angular/platform-browser": "^14.0.1",
-    "@angular/platform-browser-dynamic": "^14.0.1",
-    "@angular/router": "^14.0.1",
-    "rxjs": "^7.4.0",
-    "tslib": "^2.0.0",
-    "zone.js": "~0.11.4"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@angular-devkit/architect": "0.1400.1",
-    "@angular-devkit/build-angular": "^14.0.1",
-    "@angular-devkit/core": "^14.0.1",
-    "@angular/cli": "^14.0.1",
-    "@angular/compiler-cli": "^14.0.1",
-    "@angular/language-service": "^14.0.1",
-    "@types/node": "^12.20.55",
     "typescript": "4.6.4"
   }
 }

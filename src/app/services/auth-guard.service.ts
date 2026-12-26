@@ -1,17 +1,17 @@
-import { Injectable } from '@angular/core';
-import { Router, CanActivate } from '@angular/router';
+import { Injectable } from 'src/framework/core';
 import { filter } from '../core/rx';
 import { switchMap } from '../core/rx';
 import { tap } from '../core/rx';
 import { Observable, of } from '../core/rx';
 import { AppStore } from '../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated } from '../+auth/reducers';
+import { CanActivate, Router } from '../core/router';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthGuardService implements CanActivate {
-  
+
   constructor(
     private store: AppStore,
     private router: Router,

@@ -64,13 +64,15 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 - [x] Remove `@angular/material`, `@angular/cdk`, `@angular/animations` from `package.json`.
 - [ ] Acceptance: UI renders and forms/dialogs function (runtime smoke test still TODO).
 
-### Phase 6 - Replace Angular router/platform (TODO, large)
+### Phase 6 - Replace Angular router/platform (IN PROGRESS, large)
 - [x] Replace reactive/template forms with `src/app/core/forms.ts` + `AppFormControlDirective`; remove `@angular/forms` source dependency.
 - [x] Replace `@angular/common` template surface with `AppCommonModule` (`appIf`, `appFor`, `appAsync`, `appNumber`, `appDate`) and native style bindings; remove source imports from app code.
-- [ ] Implement custom router (route table, outlet, navigation, guards) and template bindings.
+- [x] Implement custom router (`src/app/core/router.ts`: hash-based route table, `router-outlet`, `routerLink`, guard-aware navigation) and rewire app routes.
+- [x] Remove `@angular/router` from source and `package.json`; flatten lazy Angular route modules into root route config.
 - [ ] Replace DI/bootstrap/module system with explicit composition.
 - [ ] Migrate components one feature at a time: auth -> shared shell -> transactions -> reporting -> shopping-list.
-- [ ] Acceptance: feature parity without `@angular/*`.
+- [x] Acceptance (router slice): login/guard redirect, all routes, sidebar/header `routerLink`, and logout verified in headless Chromium with mocked Firebase REST endpoints; zero page/console errors.
+- [ ] Acceptance (full framework): feature parity without `@angular/*`.
 
 ### Phase 7 - Replace build/test toolchain (TODO, large)
 - [ ] Introduce custom build script (Node + esbuild/rollup replacement is itself a dep; truly dep-free means custom bundler/transpiler - high cost).
@@ -83,11 +85,11 @@ Goal: replace third-party runtime/build dependencies with in-repo code to elimin
 ### Phase 8 - Final cleanup & security verification (TODO)
 - [ ] Remove unused packages/files, lockfile entries; regenerate lockfile.
 - [ ] Run audit (`npm audit`) and confirm no vulnerable runtime deps remain.
-- [ ] Smoke-test all routes and CRUD flows; document any behavior changes.
+- [x] Smoke-test all routes and shopping-list add-item flow with mocked Firebase REST endpoints (unauth redirect, login, all routes, routerLink navigation, logout). Remaining CRUD dialog flows still need smoke tests.
 - [ ] Mark all steps DONE.
 
 ## Recommended next slice (smallest real progress)
-Replace `@angular/router` with a small in-repo route table, `routerLink`/`router-outlet` directives, and guard-aware navigation; keep `@angular/core` + platform-browser for bootstrap until the final slice.
+Replace DI/bootstrap/module system with explicit composition so `@angular/core` + `@angular/platform-browser` can be removed; keep Angular CLI/build-angular until Phase 7.
 
 ## Status summary
 - DONE: Phase 0 (audit + plan); Phase 2 (NgRx removed, custom store wired); Phase 4 source migration (Firebase/AngularFire removed from source); Phase 5 (Angular Material/CDK/animations removed from source and deps); Phase 3 source migration (RxJS imports replaced by `src/app/core/rx.ts`).
@@ -95,6 +97,7 @@ Replace `@angular/router` with a small in-repo route table, `routerLink`/`router
 - DONE: Phase 7 test/lint scaffolding cleanup (karma/jasmine/protractor/tslint/e2e files, scripts, and dev deps removed; `typecheck` script added).
 - DONE: Forms replacement (`@angular/forms` removed from source and `package.json`; app-owned `UntypedFormGroup`, `UntypedFormControl`, `Validators.required`, and `AppFormControlDirective`).
 - DONE: Common template replacement (`AppCommonModule`: `appIf`, `appFor`, `appAsync`, `appNumber`, `appDate`; native `[style.*]`; no `@angular/common` source imports; `DOCUMENT` replaced by `APP_DOCUMENT` token).
-- TODO: Phase 6 remaining Angular runtime (`@angular/router`, bootstrap/DI/platform-browser), remaining Phase 7 (Angular CLI/build-angular), Phase 8 (audit/runtime smoke tests).
-- Verification: `npm run typecheck` and `npm run build:dev` pass; bundle dropped to ~310 kB initial. `npm audit` still reports 91 vulnerabilities, mostly Angular 14/build-toolchain transitive packages.
+- DONE: Router replacement (`@angular/router`, `@angular/common`, `@angular/platform-browser-dynamic` removed from `package.json`; source uses `src/app/core/router.ts`; `ShopingListModule` imported eagerly in `AppModule` to preserve AOT directive/pipe scope).
+- TODO: Phase 6 remaining Angular runtime (bootstrap/DI/platform-browser/core), remaining Phase 7 (Angular CLI/build-angular), Phase 8 (audit + remaining CRUD flow smoke tests).
+- Verification: `npm run typecheck`, `npm run build`, `npm run build:dev`, and `npm run build:prod` pass; `build:dev` initial total ~202.8 kB. Headless Chromium smoke test (mocked Firebase Auth/DB REST) covers unauth redirect, login, all 6 routes, sidebar/header navigation, shopping-list add-item POST, and logout with zero page/console errors. `npm audit` still reports vulnerabilities from Angular 14/build-toolchain transitive packages.
 - Blocker/risk: "replace all dependencies" includes Angular itself + build toolchain; this is a full framework rewrite. Needs incremental migration and clear parity tests.

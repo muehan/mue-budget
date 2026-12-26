@@ -1,11 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from 'src/framework/core';
 import { UntypedFormControl, UntypedFormGroup, Validators } from '../../../core/forms';
-import { Router } from '@angular/router';
 import { AppStore } from '../../../store/app-store.service';
 import { getLoggingInProgress, getIsAuthenticated, getLoginErrors } from '../../reducers';
 import { Observable } from '../../../core/rx';
 import { Login } from '../../actions/auth-actions';
 import { filter } from '../../../core/rx';
+import { Router } from '../../../core/router';
 
 @Component({
   selector: 'mue-login',

@@ -1,9 +1,9 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from 'src/framework/core';
 import { BehaviorSubject, Observable } from '../../core/rx';
 import { AppStore } from "../../store/app-store.service";
-import { Router } from "@angular/router";
 import { Initialize, LoginFailer, LoginSuccess } from "../actions/auth-actions";
 import { AuthClientService } from "../../core/auth-client.service";
+import { Router } from "../../core/router";
 
 @Injectable({
   providedIn: "root",

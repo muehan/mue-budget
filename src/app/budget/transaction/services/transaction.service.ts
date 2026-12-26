@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable } from 'src/framework/core';
 import { BehaviorSubject, Observable, of } from '../../../core/rx';
 import { map, switchMap } from '../../../core/rx';
 import { Transaction } from "../model/transaction";

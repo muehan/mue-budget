@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from 'src/framework/core';
 import { BehaviorSubject, Observable, Subscription } from '../../../../core/rx';
 import { Transaction } from "../../model/transaction";
 import { UiDialogService } from '../../../../core/ui-dialog.service';

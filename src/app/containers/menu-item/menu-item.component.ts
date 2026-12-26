@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit } from 'src/framework/core';
 
 @Component({
   selector: "mue-menu-item",

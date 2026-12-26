@@ -1,4 +1,4 @@
-import { AfterViewChecked, Directive, ElementRef, HostListener, Input } from '@angular/core';
+import { AfterViewChecked, Directive, ElementRef, HostListener, Input } from 'src/framework/core';
 import { UntypedFormControl } from './forms';
 
 @Directive({

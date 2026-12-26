@@ -10,7 +10,7 @@ import {
   SimpleChanges,
   TemplateRef,
   ViewContainerRef,
-} from '@angular/core';
+} from 'src/framework/core';
 import { Subscription } from './rx';
 
 interface SubscribableLike<T> {

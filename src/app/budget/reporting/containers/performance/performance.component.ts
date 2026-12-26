@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit } from 'src/framework/core';
 import { Observable } from '../../../../core/rx';
 import { Transaction } from '../../../transaction/model/transaction';
 import { Category } from '../../../transaction/model/categroy';

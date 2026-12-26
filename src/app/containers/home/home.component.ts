@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from 'src/framework/core';
 import { UiDialogService } from "../../core/ui-dialog.service";
 import { AddTransactionComponent } from "../../budget/transaction/dialogs/add-transaction/add-transaction.component";
 import { TransactionService } from "src/app/budget/transaction/services/transaction.service";

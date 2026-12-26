@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from 'src/framework/core';
 
 const TOKEN_KEY = 'mue_auth_token';
 const USER_KEY = 'mue_auth_user';
